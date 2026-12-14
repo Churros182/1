@@ -5,6 +5,9 @@ const garments = [
   { id: "long-coat", name: "Abrigo ligero", detail: "Mezcla · Camel", category: "outerwear", color: "#eee5dc", type: "coat", fill: "#b88e69", stroke: "#94704f" },
   { id: "denim-jacket", name: "Chaqueta denim", detail: "Denim · Índigo", category: "outerwear", color: "#e4e8ed", type: "jacket", fill: "#687f9b", stroke: "#506782" },
   { id: "wide-trousers", name: "Pantalón wide leg", detail: "Sarga · Terracota", category: "bottoms", color: "#f0e5df", type: "trousers", fill: "#aa7562", stroke: "#875845" },
+  { id: "sleep-shirt", name: "Camisón clásico", detail: "Algodón opaco · Ciruela", category: "lingerie", color: "#eee6eb", type: "sleepShirt", fill: "#927486", stroke: "#74596a" },
+  { id: "pajama-top", name: "Pijama clásico", detail: "Algodón opaco · Azul", category: "lingerie", color: "#e5e9ef", type: "pajama", fill: "#7485a0", stroke: "#586b88" },
+  { id: "wrap-robe", name: "Bata cruzada", detail: "Satén opaco · Verde", category: "lingerie", color: "#e4ebe4", type: "robe", fill: "#829782", stroke: "#637763" },
 ];
 
 const grid = document.querySelector("#garment-grid");
@@ -30,6 +33,9 @@ function garmentSvg(garment) {
     coat: `<path ${common} d="m26 13 9-4 5 6 5-6 9 4 8 12-7 5-5-7v31H29V23l-5 7-7-5 9-12Z"/><path d="m35 10 5 5 5-5-4 13 4 25-5 6-5-6 4-25-4-13Z" fill="#d0a886" stroke="${stroke}" stroke-width="1.2"/><path d="m34 34-4 2m16-2 4 2" stroke="${stroke}" stroke-width="1.2"/>`,
     jacket: `<path ${common} d="m26 13 9-4 5 6 5-6 9 4 9 12-7 6-6-8v30H29V23l-6 8-7-6 10-12Z"/><path d="m35 10 5 5 5-5v42H35V10Z" fill="#8095ad" stroke="${stroke}" stroke-width="1.2"/><path d="M40 16v34m-3-24h2m2 8h2" stroke="${stroke}" stroke-width="1"/>`,
     trousers: `<path ${common} d="M29 11h22l2 15-3 31H39l-2-22-2 22H24l3-31 2-15Z"/><path d="M28 25h25m-16 1v8m5-8v8" fill="none" stroke="${stroke}" stroke-width="1.2"/>`,
+    sleepShirt: `<path ${common} d="M28 12h24l7 10-5 5-5-6v35H31V21l-5 6-5-5 7-10Z"/><path d="M35 12q5 7 10 0M40 21v29m-3-21h2m2 8h2" fill="none" stroke="${stroke}" stroke-width="1.4"/>`,
+    pajama: `<path ${common} d="m27 13 8-4 5 5 5-5 8 4 8 11-7 5-5-7v30H31V22l-5 7-7-5 8-11Z"/><path d="m35 10 5 4 5-4v42h-10V10Z" fill="#91a0b7" stroke="${stroke}" stroke-width="1.2"/><path d="M40 15v31m-3-22h2m2 7h2" stroke="${stroke}" stroke-width="1"/>`,
+    robe: `<path ${common} d="m27 13 8-4 5 5 5-5 8 4 8 12-7 5-5-7v30H31V23l-5 7-7-5 8-12Z"/><path d="m35 10 5 4 5-4-4 13 8 30H31l8-30-4-13Z" fill="#9aaa99" stroke="${stroke}" stroke-width="1.2"/><path d="M33 35h14m-7-9v17" stroke="${stroke}" stroke-width="1.2"/>`,
   };
   return `<svg viewBox="0 0 80 70" role="img" aria-label="${garment.name}">${paths[garment.type]}</svg>`;
 }
@@ -49,7 +55,7 @@ function renderGarments() {
 
 function selectGarment(garment) {
   if (!consent.checked) {
-    showStatus("Confirma que tienes permiso para usar la foto.");
+    showStatus("Confirma que tienes 18 años o más y permiso para usar la foto.");
     consent.focus();
     consent.parentElement.classList.add("consent-required");
     window.setTimeout(() => consent.parentElement.classList.remove("consent-required"), 1400);
@@ -76,7 +82,7 @@ function showStatus(message) {
 
 function openPicker() {
   if (!consent.checked) {
-    showStatus("Confirma que tienes permiso para usar la foto.");
+    showStatus("Confirma que tienes 18 años o más y permiso para usar la foto.");
     consent.focus();
     consent.parentElement.classList.add("consent-required");
     window.setTimeout(() => consent.parentElement.classList.remove("consent-required"), 1400);

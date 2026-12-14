@@ -12,4 +12,4 @@ python3 -m http.server 8000
 
 Abre `http://localhost:8000` en el navegador. También puedes abrir `index.html` directamente.
 
-La app requiere confirmar que tienes permiso para usar la foto. Las imágenes se cargan localmente y no se envían a ningún servidor. La superposición de prendas es una vista ilustrativa; no representa un ajuste real ni usa generación por IA.
+La app requiere confirmar que tienes 18 años o más y permiso para usar la foto. Las imágenes se cargan localmente y no se envían a ningún servidor. La categoría de lencería contiene prendas opacas y no elimina ropa. La superposición es ilustrativa; no representa un ajuste real ni usa generación por IA.
