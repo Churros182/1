@@ -31,25 +31,26 @@
       <section class="workspace" aria-label="Probador virtual">
         <div class="panel photo-panel">
           <div class="panel-heading">
-            <div class="step"><span>01</span><div><h2>Tu foto</h2><p>Elige una imagen de cuerpo entero</p></div></div>
-            <button class="text-button" id="change-photo" type="button" hidden>Cambiar foto</button>
+            <div class="step"><span>01</span><div><h2>Tus fotos</h2><p>Sube una o varias imágenes</p></div></div>
+            <button class="text-button" id="change-photo" type="button" hidden>Añadir fotos</button>
           </div>
-          <input id="photo-input" type="file" accept="image/*" hidden />
+          <input id="photo-input" type="file" accept="image/*" multiple hidden />
           <div class="photo-stage" id="photo-stage">
             <div class="empty-state" id="empty-state">
               <div class="upload-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none"><path d="M24 32V10m0 0-8 8m8-8 8 8M10 30v8a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <strong>Empieza con una foto</strong>
-              <span>Para mejores resultados, usa una foto<br />bien iluminada y de cuerpo entero.</span>
-              <button class="primary-button" id="upload-button" type="button">Subir mi foto <span aria-hidden="true">↗</span></button>
-              <small>JPG o PNG · Se procesa localmente</small>
+              <strong>Empieza con tus fotos</strong>
+              <span>Selecciona una o varias imágenes.<br />Se guardan solo en este navegador.</span>
+              <button class="primary-button" id="upload-button" type="button">Subir fotos <span aria-hidden="true">↗</span></button>
+              <small>JPG o PNG · Se procesan localmente</small>
             </div>
             <img id="person-photo" alt="Tu foto para la prueba virtual" hidden />
             <div class="garment-overlay" id="garment-overlay" hidden></div>
             <button class="remove-garment" id="remove-garment" type="button" aria-label="Quitar prenda" hidden>×</button>
             <div class="photo-hint" id="photo-hint" hidden><span></span> Vista previa de estilo</div>
           </div>
+          <div class="photo-gallery" id="photo-gallery" role="group" aria-label="Fotos cargadas" hidden></div>
           <div class="photo-footer">
             <label class="consent"><input type="checkbox" id="consent" /><span class="checkmark"></span><span>Confirmo que tengo 18 años o más y permiso para usar esta foto.</span></label>
             <span class="secure-label"><span aria-hidden="true">⌑</span> Privada y segura</span>

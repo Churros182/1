@@ -15,11 +15,13 @@ const input = document.querySelector("#photo-input");
 const personPhoto = document.querySelector("#person-photo");
 const overlay = document.querySelector("#garment-overlay");
 const emptyState = document.querySelector("#empty-state");
-const photoStage = document.querySelector("#photo-stage");
 const consent = document.querySelector("#consent");
 const photoStatus = document.querySelector("#photo-status");
+const photoGallery = document.querySelector("#photo-gallery");
+const photos = [];
 let selectedGarment = null;
-let photoUrl = null;
+let activePhotoId = null;
+let nextPhotoId = 0;
 let activeCategory = "all";
 
 function garmentSvg(garment) {
@@ -51,6 +53,67 @@ function renderGarments() {
     card.addEventListener("click", () => selectGarment(garment));
     grid.append(card);
   });
+}
+
+function renderPhotoGallery() {
+  photoGallery.innerHTML = "";
+  photoGallery.hidden = photos.length === 0;
+  photos.forEach((photo, index) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "photo-thumb-wrap";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "photo-thumb";
+    button.setAttribute("aria-label", `Mostrar foto ${index + 1}`);
+    button.setAttribute("aria-pressed", String(photo.id === activePhotoId));
+    button.innerHTML = `<img src="${photo.url}" alt="">`;
+    button.addEventListener("click", () => selectPhoto(photo.id));
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "photo-thumb-remove";
+    removeButton.setAttribute("aria-label", `Quitar foto ${index + 1}`);
+    removeButton.textContent = "×";
+    removeButton.addEventListener("click", () => removePhoto(photo.id));
+    wrapper.append(button, removeButton);
+    photoGallery.append(wrapper);
+  });
+}
+
+function selectPhoto(id) {
+  const photo = photos.find((item) => item.id === id);
+  if (!photo) return;
+  activePhotoId = id;
+  personPhoto.src = photo.url;
+  personPhoto.hidden = false;
+  emptyState.hidden = true;
+  document.querySelector("#change-photo").hidden = false;
+  renderPhotoGallery();
+}
+
+function removePhoto(id) {
+  const index = photos.findIndex((photo) => photo.id === id);
+  if (index < 0) return;
+  const [removed] = photos.splice(index, 1);
+  URL.revokeObjectURL(removed.url);
+  if (activePhotoId === id) {
+    const nextPhoto = photos[Math.min(index, photos.length - 1)];
+    if (nextPhoto) {
+      selectPhoto(nextPhoto.id);
+    } else {
+      activePhotoId = null;
+      personPhoto.removeAttribute("src");
+      personPhoto.hidden = true;
+      emptyState.hidden = false;
+      document.querySelector("#change-photo").hidden = true;
+      selectedGarment = null;
+      overlay.hidden = true;
+      overlay.innerHTML = "";
+      document.querySelector("#remove-garment").hidden = true;
+      document.querySelector("#photo-hint").hidden = true;
+      renderGarments();
+    }
+  }
+  renderPhotoGallery();
 }
 
 function selectGarment(garment) {
@@ -94,30 +157,27 @@ function openPicker() {
 document.querySelector("#upload-button").addEventListener("click", openPicker);
 document.querySelector("#change-photo").addEventListener("click", openPicker);
 
-input.addEventListener("change", () => {
-  const file = input.files?.[0];
-  if (!file) return;
-  if (!file.type.startsWith("image/")) {
-    showStatus("Elige un archivo de imagen JPG o PNG.");
-    input.value = "";
-    return;
-  }
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = URL.createObjectURL(file);
-  personPhoto.src = photoUrl;
-  personPhoto.onerror = () => {
-    showStatus("No se pudo abrir esta imagen. Prueba con otro archivo.");
-    personPhoto.hidden = true;
-    emptyState.hidden = false;
-    document.querySelector("#change-photo").hidden = true;
-    URL.revokeObjectURL(photoUrl);
-    photoUrl = null;
-  };
-  personPhoto.onload = () => showStatus("");
-  personPhoto.hidden = false;
-  emptyState.hidden = true;
-  photoStage.classList.add("has-photo");
-  document.querySelector("#change-photo").hidden = false;
+input.addEventListener("change", async () => {
+  const files = Array.from(input.files || []);
+  input.value = "";
+  if (!files.length) return;
+  const candidates = files.filter((file) => file.type.startsWith("image/"));
+  let unreadableCount = files.length - candidates.length;
+  const loadedPhotos = await Promise.all(candidates.map((file) => new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => resolve({ id: ++nextPhotoId, url });
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      unreadableCount += 1;
+      resolve(null);
+    };
+    image.src = url;
+  })));
+  const addedPhotos = loadedPhotos.filter(Boolean);
+  photos.push(...addedPhotos);
+  if (addedPhotos.length) selectPhoto(addedPhotos[addedPhotos.length - 1].id);
+  showStatus(unreadableCount ? `Se omitieron ${unreadableCount} archivo(s) que no se pudieron abrir.` : "");
 });
 
 document.querySelectorAll(".category-tab").forEach((tab) => {

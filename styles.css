@@ -58,6 +58,14 @@ h1 em { color: var(--green); font-weight: 500; }
 .garment-overlay svg { width: 100%; height: 100%; overflow: visible; }
 .remove-garment { position: absolute; top: 12px; right: 12px; width: 27px; height: 27px; border: 1px solid #e8e5de; border-radius: 50%; color: #55544e; background: rgba(255,255,255,.92); font-size: 19px; line-height: 1; }
 .photo-hint { position: absolute; bottom: 11px; left: 11px; display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 20px; color: #4a594d; background: rgba(255,255,255,.9); font-size: 9px; }
+.photo-gallery { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding: 2px 1px 5px; }
+.photo-gallery[hidden] { display: none; }
+.photo-thumb-wrap { position: relative; flex: 0 0 auto; }
+.photo-thumb { width: 52px; height: 62px; display: block; padding: 2px; overflow: hidden; border: 1px solid #e8e5de; border-radius: 4px; background: #f4f3ef; }
+.photo-thumb[aria-pressed="true"] { border: 2px solid var(--green); }
+.photo-thumb img { width: 100%; height: 100%; display: block; border-radius: 2px; object-fit: cover; }
+.photo-thumb-remove { position: absolute; top: -5px; right: -5px; width: 17px; height: 17px; padding: 0; border: 1px solid #fff; border-radius: 50%; color: #fff; background: #59665a; font-size: 13px; line-height: 14px; }
+.photo-thumb:focus-visible, .photo-thumb-remove:focus-visible { outline: 2px solid #78917f; outline-offset: 2px; }
 .photo-hint span { width: 6px; height: 6px; border-radius: 50%; background: #90ad8e; }
 .photo-footer { min-height: 32px; display: flex; align-items: end; justify-content: space-between; gap: 8px; }
 .photo-status { min-height: 0; margin: 0; color: #a14837; font-size: 10px; }
