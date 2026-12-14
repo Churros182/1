@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light;
+  --ink: #25251f;
+  --muted: #89877f;
+  --line: #e9e6de;
+  --paper: #f8f6f1;
+  --white: #fff;
+  --green: #304c3d;
+  --green-light: #edf2eb;
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+button, a { font: inherit; }
+button { cursor: pointer; }
+.topbar { height: 74px; padding: 0 6.25%; display: flex; align-items: center; justify-content: space-between; background: rgba(248,246,241,.94); border-bottom: 1px solid rgba(37,37,31,.06); }
+.brand { display: inline-flex; gap: 9px; align-items: center; color: var(--ink); text-decoration: none; font-size: 20px; font-weight: 700; letter-spacing: -.8px; }
+.brand-mark { width: 30px; height: 30px; display: grid; place-items: center; color: #fff; background: var(--green); border-radius: 50%; font-family: "Playfair Display", Georgia, serif; font-size: 19px; font-weight: 500; }
+.topbar nav { display: flex; gap: 34px; margin-left: 32px; }
+.nav-link { color: #77766f; text-decoration: none; font-size: 13px; }
+.nav-link.active, .nav-link:hover { color: var(--green); }
+.privacy-note { display: flex; align-items: center; gap: 8px; color: #69786d; font-size: 11px; }
+.lock-icon { font-size: 10px; transform: rotate(45deg); }
+main { max-width: 1160px; margin: auto; padding: 57px 28px 0; }
+.intro { margin-bottom: 39px; text-align: center; }
+.eyebrow { color: #718071; font-size: 10px; font-weight: 700; letter-spacing: 1.65px; }
+.intro .eyebrow { display: flex; align-items: center; justify-content: center; gap: 9px; }
+.intro .eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: #8d9d89; }
+h1, h2, p { margin-top: 0; }
+h1 { margin: 13px 0 10px; font-family: "Playfair Display", Georgia, serif; font-size: clamp(42px, 5vw, 58px); font-weight: 500; line-height: 1.05; letter-spacing: -1.7px; }
+h1 em { color: var(--green); font-weight: 500; }
+.intro > p { margin: 0; color: #77766f; font-size: 13px; line-height: 1.7; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(380px, .9fr); gap: 18px; align-items: stretch; }
+.panel { background: var(--white); border: 1px solid #eeece6; border-radius: 10px; }
+.photo-panel { padding: 22px 22px 16px; }
+.wardrobe-panel { padding: 22px 22px 17px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: center; min-height: 43px; margin-bottom: 17px; }
+.step { display: flex; align-items: center; gap: 12px; }
+.step > span { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #dfe5dc; border-radius: 50%; color: var(--green); font-size: 10px; font-weight: 700; }
+.step h2 { margin: 0 0 3px; font-size: 14px; font-weight: 600; }
+.step p { margin: 0; color: var(--muted); font-size: 10px; }
+.text-button { padding: 7px 10px; border: 0; color: var(--green); background: transparent; font-size: 11px; font-weight: 600; }
+.photo-stage { position: relative; display: grid; place-items: center; height: 393px; overflow: hidden; background: #f4f3ef; border: 1px dashed #d8d6cf; border-radius: 6px; }
+.empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.upload-icon { width: 49px; height: 49px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 50%; color: var(--green); background: #e9eee7; }
+.upload-icon svg { width: 24px; height: 24px; }
+.empty-state strong { margin-bottom: 7px; font-size: 13px; font-weight: 600; }
+.empty-state > span { color: #89877f; font-size: 10px; line-height: 1.65; }
+.primary-button { display: flex; align-items: center; gap: 14px; margin: 16px 0 10px; padding: 11px 16px; border: 0; border-radius: 4px; color: #fff; background: var(--green); font-size: 11px; font-weight: 600; transition: background .2s, transform .2s; }
+.primary-button:hover { background: #243a2e; transform: translateY(-1px); }
+.primary-button span { font-size: 15px; }
+.empty-state small { color: #a09e96; font-size: 9px; }
+#person-photo { width: 100%; height: 100%; object-fit: contain; }
+.garment-overlay { position: absolute; top: 24%; left: 50%; width: 39%; height: 34%; transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 6px 6px rgba(34,36,31,.16)); }
+.garment-overlay.bottoms { top: 54%; height: 37%; }
+.garment-overlay svg { width: 100%; height: 100%; overflow: visible; }
+.remove-garment { position: absolute; top: 12px; right: 12px; width: 27px; height: 27px; border: 1px solid #e8e5de; border-radius: 50%; color: #55544e; background: rgba(255,255,255,.92); font-size: 19px; line-height: 1; }
+.photo-hint { position: absolute; bottom: 11px; left: 11px; display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 20px; color: #4a594d; background: rgba(255,255,255,.9); font-size: 9px; }
+.photo-hint span { width: 6px; height: 6px; border-radius: 50%; background: #90ad8e; }
+.photo-footer { min-height: 32px; display: flex; align-items: end; justify-content: space-between; gap: 8px; }
+.photo-status { min-height: 0; margin: 0; color: #a14837; font-size: 10px; }
+.photo-status:not(:empty) { margin-top: 7px; }
+.consent-required .checkmark { border-color: #a14837; box-shadow: 0 0 0 2px rgba(161,72,55,.12); }
+.consent { display: flex; align-items: center; gap: 7px; color: #77766f; font-size: 9px; cursor: pointer; }
+.consent input { position: absolute; opacity: 0; }
+.checkmark { position: relative; width: 13px; height: 13px; border: 1px solid #d4d2cb; border-radius: 3px; background: #fff; }
+.consent input:checked + .checkmark { border-color: var(--green); background: var(--green); }
+.consent input:checked + .checkmark::after { position: absolute; top: 1px; left: 4px; width: 3px; height: 7px; content: ""; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.consent input:focus-visible + .checkmark { outline: 2px solid #78917f; outline-offset: 2px; }
+.secure-label { color: #8c9389; font-size: 9px; white-space: nowrap; }
+.secure-label span { margin-right: 4px; color: #708475; }
+.wardrobe-count { color: #9c9a92; font-size: 9px; letter-spacing: .8px; }
+.category-tabs { display: flex; gap: 6px; margin: 3px 0 15px; }
+.category-tab { padding: 7px 11px; border: 1px solid transparent; border-radius: 4px; color: #7d7b74; background: #f7f6f2; font-size: 10px; transition: all .15s; }
+.category-tab:hover { border-color: #dce4da; }
+.category-tab.selected { border-color: #dce4da; color: var(--green); background: #edf2eb; font-weight: 600; }
+.garment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.garment-card { position: relative; min-width: 0; padding: 0; overflow: hidden; border: 1px solid #eeece6; border-radius: 5px; background: #fbfaf7; text-align: left; transition: border-color .18s, transform .18s, box-shadow .18s; }
+.garment-card:hover { border-color: #b7c5b6; transform: translateY(-2px); }
+.garment-card.selected { border: 1.5px solid var(--green); box-shadow: 0 0 0 2px rgba(48,76,61,.07); }
+.garment-art { height: 104px; display: grid; place-items: center; background: var(--swatch); }
+.garment-art svg { width: 72px; height: 80px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.1)); }
+.garment-info { display: flex; flex-direction: column; gap: 3px; padding: 8px 8px 9px; }
+.garment-name { overflow: hidden; color: #34342e; font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.garment-detail { color: #929087; font-size: 9px; }
+.garment-check { position: absolute; top: 7px; right: 7px; width: 17px; height: 17px; display: none; place-items: center; border-radius: 50%; color: #fff; background: var(--green); font-size: 10px; }
+.garment-card.selected .garment-check { display: grid; }
+.selection-note { display: flex; gap: 10px; align-items: center; margin-top: 15px; padding: 12px 13px; border-radius: 5px; color: #74756d; background: #f6f7f2; font-size: 9px; line-height: 1.6; }
+.selection-note strong { color: #465749; font-size: 10px; font-weight: 600; }
+.sparkle { color: #8c9b81; font-size: 17px; }
+.how-it-works { display: grid; grid-template-columns: 1.45fr repeat(3,1fr); gap: 20px; align-items: center; margin: 50px 0 55px; padding: 23px 26px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.how-it-works h2 { margin: 8px 0 0; font-family: "Playfair Display", Georgia, serif; font-size: 20px; font-weight: 500; }
+.how-step { display: flex; align-items: flex-start; gap: 10px; }
+.how-step > span { width: 22px; height: 22px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid #dce3d8; border-radius: 50%; color: var(--green); font-size: 9px; }
+.how-step p { margin: 1px 0 0; color: #838178; font-size: 9px; line-height: 1.6; }
+.how-step strong { color: #3b3b34; font-size: 10px; font-weight: 600; }
+footer { min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 6.25%; border-top: 1px solid var(--line); color: #96948c; font-size: 9px; }
+.brand.small { gap: 6px; font-size: 14px; }
+.brand.small .brand-mark { width: 22px; height: 22px; font-size: 14px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 820px) {
+  .topbar { padding: 0 24px; }
+  .privacy-note { display: none; }
+  .topbar nav { margin-left: auto; }
+  main { padding-top: 43px; }
+  .workspace { grid-template-columns: 1fr; max-width: 590px; margin: auto; }
+  .photo-stage { height: min(100vw, 440px); min-height: 340px; }
+  .how-it-works { grid-template-columns: repeat(3, 1fr); }
+  .how-it-works > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .topbar { height: 62px; padding: 0 17px; }
+  .topbar nav { gap: 16px; }
+  .nav-link { font-size: 11px; }
+  main { padding: 38px 14px 0; }
+  .intro { margin-bottom: 28px; }
+  h1 { font-size: 44px; }
+  .intro > p { max-width: 310px; margin: auto; font-size: 12px; }
+  .photo-panel, .wardrobe-panel { padding: 17px 14px 14px; }
+  .photo-stage { min-height: 330px; }
+  .garment-grid { gap: 7px; }
+  .garment-art { height: 89px; }
+  .garment-art svg { width: 62px; height: 70px; }
+  .category-tabs { gap: 4px; }
+  .category-tab { padding: 7px 9px; font-size: 9px; }
+  .how-it-works { grid-template-columns: 1fr; gap: 15px; margin: 37px 0; padding: 21px 9px; }
+  .how-it-works > div:first-child { grid-column: auto; }
+  footer { padding: 0 16px; }
+  footer > span:nth-child(2) { display: none; }
+}

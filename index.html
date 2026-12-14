@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f6f1" />
+    <title>Vestir — tu probador virtual</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><circle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%23304c3d%22/><text x=%2220%22 y=%2227%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2223%22 fill=%22white%22>v</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Vestir, inicio">
+        <span class="brand-mark" aria-hidden="true">v.</span>
+        <span>vestir</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a class="nav-link active" href="#probador">Probador</a>
+        <a class="nav-link" href="#como-funciona">Cómo funciona</a>
+      </nav>
+      <div class="privacy-note"><span class="lock-icon" aria-hidden="true">◆</span> Tus fotos no salen de tu dispositivo</div>
+    </header>
+
+    <main id="probador">
+      <section class="intro">
+        <div class="eyebrow"><span></span> TU ESTILO, A TU MANERA</div>
+        <h1>Encuentra tu próximo<br /><em>look favorito.</em></h1>
+        <p>Sube una foto, elige una prenda y juega con nuevas combinaciones. Tu imagen es solo tuya.</p>
+      </section>
+
+      <section class="workspace" aria-label="Probador virtual">
+        <div class="panel photo-panel">
+          <div class="panel-heading">
+            <div class="step"><span>01</span><div><h2>Tu foto</h2><p>Elige una imagen de cuerpo entero</p></div></div>
+            <button class="text-button" id="change-photo" type="button" hidden>Cambiar foto</button>
+          </div>
+          <input id="photo-input" type="file" accept="image/*" hidden />
+          <div class="photo-stage" id="photo-stage">
+            <div class="empty-state" id="empty-state">
+              <div class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M24 32V10m0 0-8 8m8-8 8 8M10 30v8a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <strong>Empieza con una foto</strong>
+              <span>Para mejores resultados, usa una foto<br />bien iluminada y de cuerpo entero.</span>
+              <button class="primary-button" id="upload-button" type="button">Subir mi foto <span aria-hidden="true">↗</span></button>
+              <small>JPG o PNG · Se procesa localmente</small>
+            </div>
+            <img id="person-photo" alt="Tu foto para la prueba virtual" hidden />
+            <div class="garment-overlay" id="garment-overlay" hidden></div>
+            <button class="remove-garment" id="remove-garment" type="button" aria-label="Quitar prenda" hidden>×</button>
+            <div class="photo-hint" id="photo-hint" hidden><span></span> Vista previa de estilo</div>
+          </div>
+          <div class="photo-footer">
+            <label class="consent"><input type="checkbox" id="consent" /><span class="checkmark"></span><span>Confirmo que tengo permiso para usar esta foto.</span></label>
+            <span class="secure-label"><span aria-hidden="true">⌑</span> Privada y segura</span>
+          </div>
+          <p class="photo-status" id="photo-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <aside class="panel wardrobe-panel">
+          <div class="panel-heading">
+            <div class="step"><span>02</span><div><h2>Elige tu look</h2><p>Una prenda para empezar</p></div></div>
+            <span class="wardrobe-count">6 PRENDAS</span>
+          </div>
+          <div class="category-tabs" role="tablist" aria-label="Categorías de prendas">
+            <button class="category-tab selected" type="button" role="tab" aria-selected="true" data-category="all">Todo</button>
+            <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="tops">Tops</button>
+            <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="outerwear">Abrigos</button>
+            <button class="category-tab" type="button" role="tab" aria-selected="false" data-category="bottoms">Pantalones</button>
+          </div>
+          <div class="garment-grid" id="garment-grid"></div>
+          <div class="selection-note" id="selection-note">
+            <span class="sparkle" aria-hidden="true">✳</span>
+            <span><strong>Tu estilo, sin límites.</strong><br />Vista ilustrativa: no simula el ajuste real de la prenda.</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="how-it-works" id="como-funciona">
+        <div><span class="eyebrow">SENCILLO Y PRIVADO</span><h2>Un probador hecho para ti.</h2></div>
+        <div class="how-step"><span>1</span><p><strong>Sube tu foto</strong><br />La imagen se queda en tu dispositivo.</p></div>
+        <div class="how-step"><span>2</span><p><strong>Explora prendas</strong><br />Cambia de look con un toque.</p></div>
+        <div class="how-step"><span>3</span><p><strong>Inspírate</strong><br />Guarda tus ideas favoritas.</p></div>
+      </section>
+    </main>
+    <footer><span class="brand small"><span class="brand-mark">v.</span><span>vestir</span></span><span>Viste tu imaginación.</span><span>Tu foto permanece en tu navegador.</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
